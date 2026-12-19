@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Finance Dashboard to track net worth, income, expenses, assets, liabilities, goals, debt payoff, and financial health.">
+    <title>Personal Finance Dashboard</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- Chart.js is the only external library used in this project. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/ui.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div>
+                <p class="eyebrow">JavaScript Capstone Project</p>
+                <h1>Personal Finance Dashboard</h1>
+                <p>Understand your net worth, spending, debt, goals, and financial health in one place.</p>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" id="loadDemoButton">Load Demo Data</button>
+                <button type="button" id="resetDataButton">Reset Data</button>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Dashboard sections">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#transactions">Transactions</a>
+            <a href="#assets-liabilities">Assets &amp; Liabilities</a>
+            <a href="#goals">Goals</a>
+            <a href="#simulator">Simulator</a>
+            <a href="#reports">Reports</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard summary -->
+        <section id="dashboard" class="section" aria-labelledby="dashboardTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Overview</p>
+                    <h2 id="dashboardTitle">Financial Dashboard</h2>
+                </div>
+                <p id="dashboardMessage" class="section-note">Add your assets, liabilities, and transactions to see your financial summary.</p>
+            </div>
+
+            <article class="net-worth-card">
+                <div>
+                    <h3>Net Worth</h3>
+                    <p class="net-worth-value" id="netWorth">₹0</p>
+                    <p id="netWorthChange">No monthly snapshot available yet.</p>
+                </div>
+                <dl class="net-worth-details">
+                    <div>
+                        <dt>Total Assets</dt>
+                        <dd id="totalAssets">₹0</dd>
+                    </div>
+                    <div>
+                        <dt>Total Liabilities</dt>
+                        <dd id="totalLiabilities">₹0</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <div class="kpi-grid">
+                <article class="card">
+                    <h3>Monthly Income</h3>
+                    <p class="card-value" id="totalIncome">₹0</p>
+                </article>
+                <article class="card">
+                    <h3>Monthly Expenses</h3>
+                    <p class="card-value" id="totalExpenses">₹0</p>
+                </article>
+                <article class="card">
+                    <h3>Savings Rate</h3>
+                    <p class="card-value" id="savingsRate">0%</p>
+                </article>
+                <article class="card">
+                    <h3>Debt-to-Income</h3>
+                    <p class="card-value" id="debtToIncome">0%</p>
+                </article>
+                <article class="card">
+                    <h3>Emergency Fund</h3>
+                    <p class="card-value" id="emergencyMonths">0 months</p>
+                </article>
+            </div>
+
+            <div class="chart-grid">
+                <article class="card chart-card">
+                    <h3>Net Worth Trend</h3>
+                    <p>Monthly snapshots for the last 12 months.</p>
+                    <canvas id="netWorthChart" aria-label="Net worth trend chart"></canvas>
+                    <p class="empty-message" id="netWorthChartEmpty">No snapshot data yet.</p>
+                </article>
+
+                <article class="card chart-card">
+                    <h3>Income vs Expenses</h3>
+                    <p>Compare monthly income and expenses.</p>
+                    <canvas id="incomeExpenseChart" aria-label="Income versus expenses chart"></canvas>
+                    <p class="empty-message" id="incomeExpenseChartEmpty">No transaction data yet.</p>
+                </article>
+
+                <article class="card chart-card">
+                    <h3>Asset Allocation</h3>
+                    <p>See how your assets are divided.</p>
+                    <canvas id="assetChart" aria-label="Asset allocation chart"></canvas>
+                    <p class="empty-message" id="assetChartEmpty">No assets added yet.</p>
+                </article>
+            </div>
+
+            <article class="card health-card">
+                <div>
+                    <h3>Financial Health Score</h3>
+                    <p class="health-score"><span id="healthScore">0</span>/100</p>
+                    <p>The score uses documented weights. The breakdown is shown so the result is easy to explain.</p>
+                </div>
+                <ul class="health-breakdown" id="healthBreakdown">
+                    <li>Savings rate: <strong id="healthSavings">0/30</strong></li>
+                    <li>Emergency fund: <strong id="healthEmergency">0/20</strong></li>
+                    <li>Debt ratio: <strong id="healthDebt">0/25</strong></li>
+                    <li>Investment ratio: <strong id="healthInvestment">0/15</strong></li>
+                    <li>Goal progress: <strong id="healthGoals">0/10</strong></li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Transactions -->
+        <section id="transactions" class="section" aria-labelledby="transactionsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Money Movement</p>
+                    <h2 id="transactionsTitle">Transactions</h2>
+                </div>
+                <p class="section-note">Transfers move money between accounts. They are not income or expenses and do not change net worth.</p>
+            </div>
+
+            <form id="transactionForm" class="form-card">
+                <h3 id="transactionFormTitle">Add Transaction</h3>
+                <input type="hidden" id="transactionId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="transactionTitle">Title</label>
+                        <input type="text" id="transactionTitle" placeholder="Example: Monthly salary" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionAmount">Amount (₹)</label>
+                        <input type="number" id="transactionAmount" min="1" step="0.01" placeholder="Example: 5000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionType">Type</label>
+                        <select id="transactionType" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                            <option value="transfer">Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionCategory">Category</label>
+                        <select id="transactionCategory" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Business">Business</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Education">Education</option>
+                            <option value="Health">Health</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Investment">Investment</option>
+                            <option value="Loan Payment">Loan Payment</option>
+                            <option value="Transfer">Transfer</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="accountGroup">
+                        <label for="transactionAccount">Account</label>
+                        <select id="transactionAccount">
+                            <option value="">Add a bank or cash asset first</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="fromAccountGroup" hidden>
+                        <label for="fromAccount">From Account</label>
+                        <select id="fromAccount">
+                            <option value="">Select source account</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="toAccountGroup" hidden>
+                        <label for="toAccount">To Account</label>
+                        <select id="toAccount">
+                            <option value="">Select destination account</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDate">Date</label>
+                        <input type="date" id="transactionDate" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="transactionSubmitButton">Add Transaction</button>
+                    <button type="button" id="cancelTransactionEdit" hidden>Cancel Edit</button>
+                </div>
+            </form>
+
+            <div class="tools-card">
+                <div class="form-group">
+                    <label for="searchTransactions">Search Transactions</label>
+                    <input type="search" id="searchTransactions" placeholder="Search by title or category">
+                </div>
+                <div class="form-group">
+                    <label for="filterTransactionType">Filter by Type</label>
+                    <select id="filterTransactionType">
+                        <option value="all">All</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                        <option value="transfer">Transfer</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="transactionList" class="record-list"></div>
+            <p class="empty-message" id="transactionEmptyMessage">No transactions yet.</p>
+        </section>
+
+        <!-- Assets, liabilities, and debt payoff -->
+        <section id="assets-liabilities" class="section" aria-labelledby="assetsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">What You Own and Owe</p>
+                    <h2 id="assetsTitle">Assets &amp; Liabilities</h2>
+                </div>
+                <p class="section-note">Net worth is calculated as total assets minus total liabilities.</p>
+            </div>
+
+            <div class="two-column-grid">
+                <form id="assetForm" class="form-card">
+                    <h3 id="assetFormTitle">Add Asset</h3>
+                    <input type="hidden" id="assetId">
+
+                    <div class="form-group">
+                        <label for="assetName">Asset Name</label>
+                        <input type="text" id="assetName" placeholder="Example: HDFC Savings" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assetClass">Asset Type</label>
+                        <select id="assetClass" required>
+                            <option value="bank">Bank Account</option>
+                            <option value="cash">Cash</option>
+                            <option value="fixed-deposit">Fixed Deposit</option>
+                            <option value="investment">Investment</option>
+                            <option value="property">Property</option>
+                            <option value="gold">Gold</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assetValue">Current Value (₹)</label>
+                        <input type="number" id="assetValue" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assetGrowthRate">Expected Annual Growth (%)</label>
+                        <input type="number" id="assetGrowthRate" min="0" step="0.1" value="0">
+                    </div>
+                    <label class="checkbox-label" for="assetIsLiquid">
+                        <input type="checkbox" id="assetIsLiquid">
+                        This money is easily available in an emergency
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" id="assetSubmitButton">Add Asset</button>
+                        <button type="button" id="cancelAssetEdit" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+
+                <form id="liabilityForm" class="form-card">
+                    <h3 id="liabilityFormTitle">Add Liability</h3>
+                    <input type="hidden" id="liabilityId">
+
+                    <div class="form-group">
+                        <label for="liabilityName">Liability Name</label>
+                        <input type="text" id="liabilityName" placeholder="Example: Education Loan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liabilityType">Liability Type</label>
+                        <select id="liabilityType" required>
+                            <option value="education-loan">Education Loan</option>
+                            <option value="home-loan">Home Loan</option>
+                            <option value="personal-loan">Personal Loan</option>
+                            <option value="credit-card">Credit Card</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="liabilityOutstanding">Outstanding Amount (₹)</label>
+                        <input type="number" id="liabilityOutstanding" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liabilityRate">Annual Interest Rate (%)</label>
+                        <input type="number" id="liabilityRate" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liabilityEmi">Monthly EMI (₹)</label>
+                        <input type="number" id="liabilityEmi" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="liabilityTenure">Tenure (Months)</label>
+                            <input type="number" id="liabilityTenure" min="0" step="1" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="liabilityPaidEmis">Paid EMIs</label>
+                            <input type="number" id="liabilityPaidEmis" min="0" step="1" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="liabilitySubmitButton">Add Liability</button>
+                        <button type="button" id="cancelLiabilityEdit" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="two-column-grid">
+                <article class="card">
+                    <h3>Your Assets</h3>
+                    <div id="assetList" class="record-list"></div>
+                    <p class="empty-message" id="assetEmptyMessage">No assets added yet.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Your Liabilities</h3>
+                    <div id="liabilityList" class="record-list"></div>
+                    <p class="empty-message" id="liabilityEmptyMessage">No liabilities added yet.</p>
+                </article>
+            </div>
+
+            <article class="card debt-card">
+                <h3>Debt Payoff Projection</h3>
+                <p>Select a liability and add an extra monthly payment to see the debt-free date and total interest.</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="payoffLiability">Liability</label>
+                        <select id="payoffLiability">
+                            <option value="">Add a liability first</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="extraMonthlyPayment">Extra Monthly Payment (₹)</label>
+                        <input type="number" id="extraMonthlyPayment" min="0" step="100" value="0">
+                    </div>
+                </div>
+                <div id="payoffResult" class="result-box">
+                    <p>Add a liability to calculate its payoff projection.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Goals -->
+        <section id="goals" class="section" aria-labelledby="goalsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Save With a Target</p>
+                    <h2 id="goalsTitle">Financial Goals</h2>
+                </div>
+                <p class="section-note">Each goal shows progress and whether the monthly contribution is enough.</p>
+            </div>
+
+            <form id="goalForm" class="form-card">
+                <h3 id="goalFormTitle">Add Goal</h3>
+                <input type="hidden" id="goalId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="goalName">Goal Name</label>
+                        <input type="text" id="goalName" placeholder="Example: Emergency Fund" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalTarget">Target Amount (₹)</label>
+                        <input type="number" id="goalTarget" min="1" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalSaved">Saved Amount (₹)</label>
+                        <input type="number" id="goalSaved" min="0" step="0.01" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalMonthly">Monthly Contribution (₹)</label>
+                        <input type="number" id="goalMonthly" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDate">Target Date</label>
+                        <input type="date" id="goalDate" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="goalSubmitButton">Add Goal</button>
+                    <button type="button" id="cancelGoalEdit" hidden>Cancel Edit</button>
+                </div>
+            </form>
+
+            <div id="goalList" class="record-list"></div>
+            <p class="empty-message" id="goalEmptyMessage">No goals added yet.</p>
+        </section>
+
+        <!-- Simulator -->
+        <section id="simulator" class="section" aria-labelledby="simulatorTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">What If?</p>
+                    <h2 id="simulatorTitle">Finance Simulator</h2>
+                </div>
+                <p class="section-note">Move the sliders to estimate net worth after five years. Assumptions will be shown with the result.</p>
+            </div>
+
+            <article class="card simulator-card">
+                <div class="form-group">
+                    <label for="extraSaving">Extra Monthly Saving: <output id="extraSavingValue">₹0</output></label>
+                    <input type="range" id="extraSaving" min="0" max="20000" step="500" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="expenseCut">Expense Cut: <output id="expenseCutValue">0%</output></label>
+                    <input type="range" id="expenseCut" min="0" max="50" step="1" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="windfallAmount">One-Time Windfall: <output id="windfallValue">₹0</output></label>
+                    <input type="range" id="windfallAmount" min="0" max="200000" step="5000" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="expectedReturn">Expected Annual Return (%)</label>
+                    <input type="number" id="expectedReturn" min="0" max="30" step="0.5" value="8">
+                </div>
+
+                <canvas id="simulatorChart" aria-label="Five year finance projection chart"></canvas>
+                <div id="simulatorResult" class="result-box">
+                    <p>Add financial data or load demo data to run the simulator.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Reports and data tools -->
+        <section id="reports" class="section" aria-labelledby="reportsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Review and Export</p>
+                    <h2 id="reportsTitle">Reports &amp; Data</h2>
+                </div>
+                <p class="section-note">Generate monthly and yearly summaries, print a report, or export and import your data.</p>
+            </div>
+
+            <article class="card report-card">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="reportMonth">Report Month</label>
+                        <input type="month" id="reportMonth">
+                    </div>
+                    <div class="form-group">
+                        <label for="reportYear">Report Year</label>
+                        <input type="number" id="reportYear" min="2000" max="2100" step="1">
+                    </div>
+                </div>
+
+                <div class="report-grid">
+                    <div>
+                        <h3>Monthly Statement</h3>
+                        <div id="monthlyReport" class="result-box">
+                            <p>No monthly report available yet.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Yearly Summary</h3>
+                        <div id="yearlyReport" class="result-box">
+                            <p>No yearly report available yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="printReportButton">Print Report</button>
+                    <button type="button" id="exportCsvButton">Export CSV</button>
+                    <button type="button" id="exportJsonButton">Export JSON</button>
+                </div>
+
+                <div class="form-group import-group">
+                    <label for="importFile">Import JSON or CSV Data</label>
+                    <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv">
+                    <p class="field-note">Imported data will be checked before it replaces the current data.</p>
+                </div>
+                <p id="dataMessage" role="status" aria-live="polite"></p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Personal Finance Dashboard · JavaScript Capstone Project</p>
+        <p>Data is stored locally in your browser using localStorage.</p>
+    </footer>
+</body>
+</html>
