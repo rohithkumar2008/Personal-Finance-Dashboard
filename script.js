@@ -1,3 +1,4 @@
+/* Personal Finance Dashboard JavaScript logic */
 /* 1. Save, load and clear transactions using localStorage. */
 // Save and load transactions using localStorage.
 
