@@ -2,6 +2,10 @@
 
 A simple income and expense tracker made with HTML, CSS and JavaScript.
 
+## Live Demo
+
+https://personal-finance-dashboard-ten-psi.vercel.app
+
 ## Features
 
 - Add income and expense transactions
