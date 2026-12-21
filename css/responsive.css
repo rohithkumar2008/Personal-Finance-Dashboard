@@ -1,185 +1,52 @@
-/* ==========================================================
-   Personal Finance Dashboard - Responsive Styles
-   This file contains media queries only, as required by the handbook.
-   The base design in style.css is mobile-first.
-   ========================================================== */
+/* Simple responsive design */
 
-/* Large phones and small tablets */
-@media (min-width: 640px) {
-    .header-content {
-        padding-top: 54px;
-    }
-
-    .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 600px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .tools-card {
         grid-template-columns: 2fr 1fr;
-        gap: 16px;
-    }
-
-    .tools-card .form-group {
-        margin-bottom: 0;
-    }
-
-    .net-worth-details {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Tablets */
-@media (min-width: 768px) {
+@media (min-width: 900px) {
     h1 {
-        font-size: 3rem;
-    }
-
-    .section-heading {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 28px;
-    }
-
-    .section-note {
-        text-align: right;
-    }
-
-    .chart-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .chart-card:first-child {
-        grid-column: 1 / -1;
-    }
-
-    .health-card {
-        grid-template-columns: 1fr 1.2fr;
-        align-items: center;
-    }
-
-    .two-column-grid,
-    .report-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
+        font-size: 40px;
     }
 
     .main-nav {
         justify-content: center;
-        overflow-x: visible;
-        flex-wrap: wrap;
-    }
-}
-
-/* Laptops */
-@media (min-width: 1024px) {
-    .header-content {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 36px;
-        padding-bottom: 42px;
     }
 
-    .header-actions {
-        flex: 0 0 auto;
-        justify-content: flex-end;
-        margin-top: 0;
-    }
-
-    .net-worth-card {
-        grid-template-columns: 1.4fr 1fr;
-        align-items: center;
-        padding: 34px;
-    }
-
-    .kpi-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .chart-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .chart-card:first-child {
-        grid-column: auto;
+    .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .form-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    #transactionForm .form-grid,
-    #goalForm .form-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 }
 
-/* Large desktop screens, including the handbook 1440px check */
-@media (min-width: 1280px) {
-    body {
-        font-size: 17px;
-    }
-
-    .container {
-        padding-top: 44px;
-    }
-
-    .section {
-        margin-bottom: 72px;
+@media (max-width: 420px) {
+    h1 {
+        font-size: 28px;
     }
 
     .card,
     .form-card,
     .tools-card {
-        padding: 28px;
-    }
-
-    .kpi-grid .card {
-        padding: 22px;
-    }
-}
-
-/* Very small phones: keep buttons and values inside the screen. */
-@media (max-width: 420px) {
-    .header-content,
-    .container {
-        width: calc(100% - 24px);
-    }
-
-    h1 {
-        font-size: 2rem;
-    }
-
-    h2 {
-        font-size: 1.55rem;
-    }
-
-    .card,
-    .form-card,
-    .tools-card,
-    .net-worth-card {
-        border-radius: 15px;
-        padding: 19px;
+        padding: 16px;
     }
 
     .header-actions button,
     .form-actions button {
-        flex: 1 1 100%;
+        width: 100%;
     }
 
-    .health-breakdown li {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 2px;
-    }
-
-    .chart-card canvas,
-    .simulator-card canvas {
-        height: 240px !important;
-    }
 }

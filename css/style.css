@@ -1,30 +1,18 @@
-/* ==========================================================
-   Personal Finance Dashboard - Main Styles
-   Mobile-first design. Larger-screen rules are in responsive.css.
-   ========================================================== */
+/* Simple expense tracker design */
 
-/* Design values used again and again in the project. */
 :root {
-    --navy: #12324a;
-    --navy-dark: #0b2436;
-    --teal: #0f766e;
-    --teal-dark: #115e59;
-    --teal-light: #e6f4f1;
-    --orange: #f59e0b;
+    --blue: #2563eb;
+    --dark-blue: #1e3a5f;
+    --green: #16a34a;
     --red: #dc2626;
-    --green: #15803d;
-    --background: #f4f7f9;
-    --surface: #ffffff;
-    --surface-soft: #eef4f6;
-    --text: #1f2937;
-    --muted: #64748b;
-    --border: #dbe4ea;
-    --shadow: 0 10px 28px rgba(18, 50, 74, 0.08);
-    --radius: 18px;
-    --radius-small: 12px;
+    --orange: #ea580c;
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --text: #222222;
+    --grey: #666666;
+    --border: #d7dee8;
 }
 
-/* Make width calculations easy and predictable. */
 * {
     box-sizing: border-box;
 }
@@ -38,7 +26,7 @@ body {
     background: var(--background);
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 h1,
@@ -49,488 +37,243 @@ p {
 }
 
 h1 {
-    margin-bottom: 10px;
-    font-size: 2.25rem;
-    line-height: 1.15;
+    font-size: 32px;
+    margin-bottom: 8px;
 }
 
 h2 {
-    margin-bottom: 8px;
-    color: var(--navy);
-    font-size: 1.8rem;
-    line-height: 1.25;
+    color: var(--dark-blue);
+    font-size: 26px;
+    margin-bottom: 14px;
 }
 
 h3 {
+    color: var(--dark-blue);
+    font-size: 18px;
     margin-bottom: 10px;
-    color: var(--navy);
-    font-size: 1.12rem;
-    line-height: 1.35;
-}
-
-a {
-    color: var(--teal-dark);
 }
 
 button,
 input,
 select {
-    font: inherit;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
 }
 
 button {
-    border: 0;
-    border-radius: 999px;
-    background: var(--teal);
-    color: #ffffff;
-    padding: 11px 18px;
-    font-weight: 700;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 button:hover {
-    background: var(--teal-dark);
-    transform: translateY(-1px);
+    background: #1d4ed8;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 3px solid rgba(245, 158, 11, 0.55);
-    outline-offset: 3px;
+#cancelEditButton {
+    background: #e5e7eb;
+    color: var(--text);
 }
 
-/* Secondary buttons are less important than the main action. */
-#resetDataButton,
-#cancelTransactionEdit,
-#cancelAssetEdit,
-#cancelLiabilityEdit,
-#cancelGoalEdit {
-    background: var(--surface-soft);
-    color: var(--navy);
-}
-
-#resetDataButton:hover,
-#cancelTransactionEdit:hover,
-#cancelAssetEdit:hover,
-#cancelLiabilityEdit:hover,
-#cancelGoalEdit:hover {
-    background: #dfeaf0;
-}
-
-.eyebrow {
-    margin-bottom: 6px;
-    color: var(--teal);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-/* Header */
 .site-header {
-    background: var(--navy);
-    color: #ffffff;
+    background: var(--dark-blue);
+    color: var(--white);
+    padding: 32px 16px;
 }
 
 .header-content {
-    width: min(1180px, calc(100% - 32px));
-    margin: 0 auto;
-    padding: 42px 0 30px;
+    max-width: 1000px;
+    margin: auto;
 }
 
 .header-content p {
-    max-width: 720px;
-    color: #dbeafe;
-}
-
-.header-content .eyebrow {
-    color: #5eead4;
+    color: #e5eef8;
 }
 
 .header-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
-}
-
-.header-actions #loadDemoButton {
-    background: var(--orange);
-    color: #1f2937;
-}
-
-.header-actions #loadDemoButton:hover {
-    background: #fbbf24;
-}
-
-.header-actions #resetDataButton {
-    background: transparent;
-    color: #ffffff;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
-}
-
-.header-actions #resetDataButton:hover {
-    background: rgba(255, 255, 255, 0.12);
-}
-
-/* Navigation stays visible while scrolling through the long page. */
-.main-nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 12px max(16px, calc((100% - 1180px) / 2));
-    background: var(--navy-dark);
-    scrollbar-width: thin;
-}
-
-.main-nav a {
-    flex: 0 0 auto;
-    border-radius: 999px;
-    color: #e0f2fe;
-    padding: 8px 14px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.main-nav a:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-}
-
-/* Main page layout */
-.container {
-    width: min(1180px, calc(100% - 32px));
-    margin: 0 auto;
-    padding: 34px 0 54px;
-}
-
-.section {
-    scroll-margin-top: 86px;
-    margin-bottom: 58px;
-}
-
-.section-heading {
-    margin-bottom: 22px;
-}
-
-.section-note {
-    max-width: 760px;
-    margin-bottom: 0;
-    color: var(--muted);
-}
-
-/* Shared card style */
-.card,
-.form-card,
-.tools-card,
-.net-worth-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    padding: 24px;
-}
-
-.card p:last-child,
-.form-card p:last-child {
-    margin-bottom: 0;
-}
-
-/* Net-worth hero card */
-.net-worth-card {
-    display: grid;
-    gap: 24px;
-    margin-bottom: 20px;
-    border: 0;
-    background: linear-gradient(135deg, var(--navy), var(--teal-dark));
-    color: #ffffff;
-}
-
-.net-worth-card h3 {
-    color: #ccfbf1;
-}
-
-.net-worth-value {
-    margin-bottom: 6px;
-    font-size: clamp(2.4rem, 10vw, 4.2rem);
-    font-weight: 800;
-    line-height: 1.05;
-}
-
-.net-worth-card p {
-    color: #e0f2fe;
-}
-
-.net-worth-details {
-    display: grid;
-    gap: 14px;
-    margin: 0;
-}
-
-.net-worth-details div {
-    border-radius: var(--radius-small);
-    background: rgba(255, 255, 255, 0.12);
-    padding: 16px;
-}
-
-.net-worth-details dt {
-    color: #ccfbf1;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.net-worth-details dd {
-    margin: 4px 0 0;
-    font-size: 1.45rem;
-    font-weight: 800;
-}
-
-/* Summary cards */
-.kpi-grid,
-.chart-grid,
-.two-column-grid,
-.report-grid {
-    display: grid;
-    gap: 20px;
-}
-
-.kpi-grid {
-    margin-bottom: 20px;
-}
-
-.kpi-grid .card {
-    border-top: 5px solid var(--teal);
-    padding: 20px;
-}
-
-.kpi-grid .card:nth-child(2) {
-    border-top-color: var(--red);
-}
-
-.kpi-grid .card:nth-child(3) {
-    border-top-color: var(--green);
-}
-
-.kpi-grid .card:nth-child(4) {
-    border-top-color: var(--orange);
-}
-
-.kpi-grid .card:nth-child(5) {
-    border-top-color: #2563eb;
-}
-
-.card-value {
-    margin-bottom: 0;
-    color: var(--navy);
-    font-size: 1.65rem;
-    font-weight: 800;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-}
-
-/* Charts */
-.chart-card {
-    min-width: 0;
-}
-
-.chart-card p {
-    color: var(--muted);
-}
-
-.chart-card canvas,
-.simulator-card canvas {
-    width: 100% !important;
-    height: 280px !important;
-    margin-top: 18px;
-}
-
-/* Financial health score */
-.health-card {
-    display: grid;
-    gap: 22px;
+    gap: 10px;
     margin-top: 20px;
 }
 
-.health-score {
-    margin-bottom: 8px;
-    color: var(--teal-dark);
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1;
+#loadDemoButton {
+    background: var(--green);
 }
 
-.health-breakdown {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+#resetDataButton {
+    background: var(--white);
+    color: var(--dark-blue);
 }
 
-.health-breakdown li {
+.main-nav {
+    background: var(--blue);
     display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    border-radius: var(--radius-small);
-    background: var(--teal-light);
-    padding: 12px 14px;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 10px 16px;
 }
 
-/* Forms */
+.main-nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.main-nav a:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 28px 16px 45px;
+}
+
+.section {
+    margin-bottom: 42px;
+}
+
+.section-note {
+    color: var(--grey);
+}
+
+.summary-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.card,
 .form-card,
 .tools-card {
-    margin-bottom: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.income-card {
+    border-top: 4px solid var(--green);
+}
+
+.expense-card {
+    border-top: 4px solid var(--red);
+}
+
+.balance-card {
+    border-top: 4px solid var(--blue);
+}
+
+.savings-card {
+    border-top: 4px solid var(--orange);
+}
+
+.card-value {
+    color: var(--dark-blue);
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 0;
 }
 
 .form-grid {
     display: grid;
-    gap: 16px;
+    gap: 15px;
 }
 
 .form-group {
     display: grid;
-    gap: 7px;
-    margin-bottom: 16px;
-}
-
-.form-grid .form-group {
-    margin-bottom: 0;
+    gap: 6px;
 }
 
 label {
-    color: var(--navy);
-    font-weight: 700;
+    font-weight: bold;
 }
 
 input,
 select {
     width: 100%;
-    min-height: 48px;
-    border: 1px solid #cbd5e1;
-    border-radius: var(--radius-small);
-    background: #ffffff;
-    color: var(--text);
-    padding: 11px 13px;
-}
-
-input:hover,
-select:hover {
-    border-color: #94a3b8;
+    border: 1px solid #b8c2cf;
+    border-radius: 6px;
+    padding: 10px;
+    background: var(--white);
 }
 
 input:focus,
 select:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
-    outline: none;
-}
-
-input[type="range"] {
-    min-height: auto;
-    padding: 0;
-    accent-color: var(--teal);
-}
-
-input[type="file"] {
-    padding: 10px;
-}
-
-.checkbox-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin: 4px 0 18px;
-    font-weight: 600;
-}
-
-.checkbox-label input {
-    width: 20px;
-    min-height: 20px;
-    margin-top: 3px;
-    accent-color: var(--teal);
+    border-color: var(--blue);
+    outline: 2px solid #bfdbfe;
 }
 
 .form-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: 18px;
 }
 
-.field-note {
-    margin-bottom: 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-/* Search and filter area */
 .tools-card {
+    background: #eef4ff;
     display: grid;
-    gap: 4px;
-    background: var(--surface-soft);
-    box-shadow: none;
+    gap: 15px;
+    margin-bottom: 16px;
 }
 
-/* Records created later by JavaScript */
-.record-list {
+.transaction-list {
     display: grid;
-    gap: 14px;
+    gap: 12px;
 }
 
-.record-item {
+.transaction-item {
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-small);
-    background: #ffffff;
-    padding: 18px;
+    border-radius: 8px;
+    padding: 16px;
 }
 
-.record-header {
+.transaction-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 10px;
 }
 
-.record-title {
-    margin-bottom: 4px;
-    color: var(--navy);
-    font-weight: 800;
+.transaction-title {
+    color: var(--dark-blue);
+    font-weight: bold;
+    margin-bottom: 3px;
 }
 
-.record-meta {
+.transaction-meta {
+    color: var(--grey);
+    font-size: 14px;
     margin-bottom: 0;
-    color: var(--muted);
-    font-size: 0.94rem;
 }
 
-.record-amount {
-    font-size: 1.15rem;
-    font-weight: 800;
+.transaction-amount {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 0;
 }
 
-.record-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
+.income-text {
+    color: var(--green);
 }
 
-.record-actions button {
-    padding: 8px 14px;
+.expense-text {
+    color: var(--red);
 }
 
 .badge {
     display: inline-block;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 0.8rem;
-    font-weight: 800;
+    border-radius: 20px;
+    padding: 2px 9px;
+    font-size: 13px;
+    font-weight: bold;
     text-transform: capitalize;
 }
 
@@ -544,94 +287,38 @@ input[type="file"] {
     color: #991b1b;
 }
 
-.badge-transfer {
-    background: #dbeafe;
-    color: #1e40af;
+.transaction-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
 }
 
-.progress-track {
-    height: 12px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #e2e8f0;
-    margin: 12px 0;
-}
-
-.progress-bar {
-    height: 100%;
-    border-radius: inherit;
-    background: var(--teal);
+.transaction-actions button {
+    padding: 7px 12px;
 }
 
 .empty-message {
-    border: 1px dashed #b6c6d2;
-    border-radius: var(--radius-small);
-    background: rgba(255, 255, 255, 0.72);
-    color: var(--muted);
-    padding: 16px;
+    background: var(--white);
+    border: 1px dashed #aeb9c6;
+    border-radius: 8px;
+    color: var(--grey);
+    padding: 15px;
     text-align: center;
 }
 
-.record-list:not(:empty) + .empty-message {
-    display: none;
-}
 
-/* Debt, simulator, and reports */
-.debt-card,
-.simulator-card,
-.report-card {
-    margin-top: 20px;
-}
-
-.result-box {
-    border-radius: var(--radius-small);
-    background: var(--surface-soft);
-    padding: 18px;
-}
-
-.result-box p:last-child {
-    margin-bottom: 0;
-}
-
-.simulator-card output {
-    color: var(--teal-dark);
-    font-weight: 800;
-}
-
-.import-group {
-    margin-top: 24px;
-}
-
-#dataMessage {
-    min-height: 1.6em;
-    margin: 14px 0 0;
-    font-weight: 700;
-}
-
-/* Footer */
 .site-footer {
-    background: var(--navy-dark);
-    color: #dbeafe;
-    padding: 30px 16px;
+    background: var(--dark-blue);
+    color: var(--white);
     text-align: center;
+    padding: 24px 16px;
 }
 
 .site-footer p {
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .site-footer p:last-child {
+    color: #cbd5e1;
     margin-bottom: 0;
-    color: #a9c6d8;
-}
-
-/* Respect users who prefer less movement. */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    button {
-        transition: none;
-    }
 }
