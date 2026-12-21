@@ -39,3 +39,5 @@ Savings Rate = Balance / Total Income x 100
 - CSS
 - JavaScript
 - localStorage
+
+This project helps a user track monthly income, expenses, balance and savings in a simple way.
