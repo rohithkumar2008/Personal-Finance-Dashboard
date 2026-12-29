@@ -70,8 +70,16 @@ button {
     cursor: pointer;
 }
 
+button {
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
 button:hover {
     background: #1d4ed8;
+}
+
+button:active {
+    transform: scale(0.96);
 }
 
 #cancelEditButton {
@@ -376,4 +384,79 @@ select:focus {
         width: 100%;
     }
 
+}
+
+/* Simple interactive animations */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes messageSlide {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes balancePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+.section {
+    animation: fadeUp 0.6s ease both;
+}
+
+.section:nth-of-type(2) { animation-delay: 0.12s; }
+.section:nth-of-type(3) { animation-delay: 0.24s; }
+
+.card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(30, 58, 95, 0.16);
+}
+
+.balance-pulse {
+    animation: balancePulse 0.45s ease;
+}
+
+.success-message {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    color: #166534;
+    font-weight: bold;
+    padding: 12px 16px;
+    text-align: center;
+    animation: messageSlide 0.35s ease both;
+}
+
+.transaction-item {
+    animation: slideIn 0.4s ease both;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.transaction-item.new-transaction {
+    border-color: var(--green);
+    background: #f0fdf4;
+}
+
+.transaction-item.removing {
+    opacity: 0;
+    transform: translateX(32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
 }

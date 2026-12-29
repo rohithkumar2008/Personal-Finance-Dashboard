@@ -73,6 +73,39 @@ function calculateMonthlyTotals(transactions) {
     return { income: income, expenses: expenses };
 }
 
+// Count a summary number up slowly for animation.
+function animateValue(elementId, finalValue, isPercent) {
+    var element = document.getElementById(elementId);
+    var steps = 24;
+    var step = 0;
+
+    var timer = setInterval(function () {
+        step++;
+        var currentValue = finalValue * step / steps;
+
+        if (isPercent) {
+            element.textContent = currentValue.toFixed(1) + "%";
+        } else {
+            element.textContent = formatMoney(currentValue);
+        }
+
+        if (step >= steps) {
+            clearInterval(timer);
+        }
+    }, 25);
+}
+
+// Show a small success message for a few seconds.
+function showMessage(message) {
+    var box = document.getElementById("successMessage");
+    box.textContent = message;
+    box.hidden = false;
+
+    setTimeout(function () {
+        box.hidden = true;
+    }, 2600);
+}
+
 // Update the four summary cards.
 function updateSummary(transactions) {
     var totals = calculateMonthlyTotals(transactions);
@@ -83,14 +116,20 @@ function updateSummary(transactions) {
         savingsRate = (balance / totals.income) * 100;
     }
 
-    document.getElementById("totalIncome").textContent = formatMoney(totals.income);
-    document.getElementById("totalExpenses").textContent = formatMoney(totals.expenses);
-    document.getElementById("balance").textContent = formatMoney(balance);
-    document.getElementById("savingsRate").textContent = savingsRate.toFixed(1) + "%";
+    animateValue("totalIncome", totals.income, false);
+    animateValue("totalExpenses", totals.expenses, false);
+    animateValue("balance", balance, false);
+    animateValue("savingsRate", savingsRate, true);
+
+    var balanceCard = document.querySelector(".balance-card");
+    balanceCard.classList.remove("balance-pulse");
+    setTimeout(function () {
+        balanceCard.classList.add("balance-pulse");
+    }, 10);
 }
 
 // Show transactions after search and filter.
-function showTransactions(transactions) {
+function showTransactions(transactions, newId) {
     var list = document.getElementById("transactionList");
     var emptyMessage = document.getElementById("transactionEmptyMessage");
     var searchText = document.getElementById("searchTransactions").value.toLowerCase();
@@ -116,7 +155,7 @@ function showTransactions(transactions) {
         if (matchesSearch && matchesType) {
             var sign = transaction.type === "income" ? "+" : "-";
 
-            html += '<div class="transaction-item">';
+            html += '<div class="transaction-item' + (String(transaction.id) === String(newId) ? ' new-transaction' : '') + '" data-item-id="' + transaction.id + '">';
             html += '<div class="transaction-header">';
             html += '<div><p class="transaction-title">' + escapeText(transaction.title) + '</p>';
             html += '<p class="transaction-meta">' + transaction.date + ' · ' + escapeText(transaction.category) + '</p></div>';
@@ -160,10 +199,10 @@ function findTransactionIndex(id) {
 }
 
 // Save data and refresh summary and transaction list.
-function refreshPage() {
+function refreshPage(newId) {
     saveTransactions(transactions);
     updateSummary(transactions);
-    showTransactions(transactions);
+    showTransactions(transactions, newId);
 }
 
 // Set today's date in the form.
@@ -213,7 +252,8 @@ function saveTransaction(event) {
     }
 
     clearForm();
-    refreshPage();
+    refreshPage(transaction.id);
+    showMessage(id === "" ? "Transaction added successfully." : "Transaction updated successfully.");
 }
 
 // Put one transaction into the form for editing.
@@ -235,16 +275,22 @@ function editTransaction(id) {
 }
 
 // Delete one transaction after confirmation.
-function deleteTransaction(id) {
+function deleteTransaction(id, button) {
     var index = findTransactionIndex(id);
     if (index === -1) return;
 
     var answer = confirm("Delete transaction: " + transactions[index].title + "?");
     if (answer === false) return;
 
-    transactions.splice(index, 1);
-    clearForm();
-    refreshPage();
+    var item = button.closest(".transaction-item");
+    if (item) item.classList.add("removing");
+
+    setTimeout(function () {
+        transactions.splice(index, 1);
+        clearForm();
+        refreshPage();
+        showMessage("Transaction deleted successfully.");
+    }, 300);
 }
 
 // Handle Edit and Delete buttons.
@@ -253,7 +299,7 @@ function handleTransactionButton(event) {
     var id = event.target.getAttribute("data-id");
 
     if (action === "edit") editTransaction(id);
-    if (action === "delete") deleteTransaction(id);
+    if (action === "delete") deleteTransaction(id, event.target);
 }
 
 // Make a date in the current month for demo data.
@@ -281,7 +327,7 @@ function loadDemoData() {
 
     clearForm();
     refreshPage();
-    alert("Demo data loaded successfully.");
+    showMessage("Demo data loaded successfully.");
 }
 
 // Remove all transactions after confirmation.
@@ -293,6 +339,7 @@ function resetData() {
     clearTransactions();
     clearForm();
     refreshPage();
+    showMessage("All data cleared successfully.");
 }
 
 // Connect buttons and form with JavaScript functions.
