@@ -15,6 +15,7 @@ https://personal-finance-dashboard-ten-psi.vercel.app
 - Monthly income, expenses, balance and savings rate
 - Load demo data and reset data
 - Save transactions in the browser using `localStorage`
+- Simple interactive animations: count-up numbers, card hover, slide-in transactions and success messages
 
 ## Project Files
 
